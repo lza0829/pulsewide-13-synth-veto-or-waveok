@@ -1,0 +1,2 @@
+period=16 duty=6 expect_high_band=8-14
+period=20 duty=5 expect_high_band=8-14

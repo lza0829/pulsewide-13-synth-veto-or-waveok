@@ -1,0 +1,3 @@
+dead=0 tight
+dead=2 gap
+dead=3 gap

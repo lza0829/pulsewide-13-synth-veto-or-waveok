@@ -1,0 +1,172 @@
+:root {
+  --paper: #e8edf2;
+  --paper-2: #f3f6f9;
+  --ink: #1a222c;
+  --muted: #5a6675;
+  --slate: #2c3b4e;
+  --amber: #c47b2d;
+  --amber-soft: rgba(196, 123, 45, 0.16);
+  --line: rgba(26, 34, 44, 0.12);
+  --ok: #2d7a57;
+  --bad: #a33b2c;
+  --font-display: "Newsreader", serif;
+  --font-body: "Outfit", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(800px 420px at 90% -8%, var(--amber-soft), transparent 55%),
+    linear-gradient(165deg, var(--paper-2), var(--paper));
+}
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+}
+
+.brandrail {
+  background: linear-gradient(180deg, #243447, #1a2634);
+  color: #f2ebe2;
+  padding: 1.4rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.brandmark {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #f4d7b0;
+}
+.brandrail p {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(242, 235, 226, 0.72);
+  letter-spacing: 0.08em;
+}
+
+.maincol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.hero {
+  padding: 1.5rem 1.6rem 0.8rem;
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+  color: var(--slate);
+}
+.hero p {
+  margin: 0.5rem 0 0;
+  max-width: 38rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+main {
+  padding: 0.6rem 1.5rem 5.5rem;
+  flex: 1;
+}
+
+.bottomnav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  padding: 0.85rem 1.4rem 1.1rem;
+  border-top: 1px solid var(--line);
+  background: rgba(243, 246, 249, 0.92);
+  backdrop-filter: blur(8px);
+}
+.bottomnav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+}
+.bottomnav a.active {
+  color: var(--slate);
+  border-bottom-color: var(--amber);
+  font-weight: 600;
+}
+
+.panel {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.15rem 1.25rem 1.4rem;
+  box-shadow: 0 12px 28px rgba(26, 34, 44, 0.05);
+}
+.panel h2 {
+  margin: 0.4rem 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--slate);
+}
+.summary { margin: 0 0 0.8rem; color: var(--muted); line-height: 1.5; }
+.facts { margin: 0; padding-left: 1.1rem; color: var(--ink); line-height: 1.55; }
+.panel-tools { display: flex; gap: 0.5rem; margin-bottom: 0.35rem; }
+button {
+  font-family: var(--font-body);
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 0.35rem 0.75rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: default; }
+.chip {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+}
+.chip.ok { background: rgba(45, 122, 87, 0.12); color: var(--ok); }
+.chip.bad { background: rgba(163, 59, 44, 0.12); color: var(--bad); }
+.err { color: var(--bad); }
+.memo {
+  white-space: pre-wrap;
+  background: rgba(26, 34, 44, 0.04);
+  padding: 0.75rem;
+  border-radius: 3px;
+  font-size: 0.88rem;
+}
+table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+
+@media (max-width: 720px) {
+  .shell { grid-template-columns: 1fr; }
+  .brandrail {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0.8rem 1rem;
+    gap: 1.2rem;
+  }
+  .brandmark, .brandrail p {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .brandmark { font-size: 1.6rem; letter-spacing: 0.08em; }
+}
