@@ -1,0 +1,14 @@
+# 综合晒单摘录（轻锁存风险样本）— 工具留痕节选
+Yosys 0.23 (git sha1 7ce5011c24b)
+read_verilog -I rtl rtl/period_counter.v rtl/duty_compare.v rtl/fault_sticky.v ... rtl/pwm_top.v
+hierarchy -check -top pwm_top
+proc; opt; fsm; opt; memory; opt
+check -assert
+stat
+=== fault_sticky ===
+  1 module(s) with processes
+Warning: Yosys 推断出锁存：模块 fault_sticky 中 clear 与 fault_pulse 的使能不完备，
+  inferred latch 在 always @(posedge clk or negedge rst_n) 段被保留为电平保持。
+  （晒单风险提示：锁存风险已挂出，待终局按口径裁决）
+End of script. Logfile hash: a1b2c3d4
+SYNTH_FAIL inferred_latch_wording

@@ -1,0 +1,28 @@
+{
+  "id": "risk_heavy_b",
+  "name": "综合晒单带险·重锁存乙（重险组）",
+  "category": "risk_heavy",
+  "order": 30,
+  "focus": false,
+  "note": "$dlatch/$_dlatch 标记与措辞跨模块同时命中；重险组第二套。",
+  "artifacts": {
+    "wave": "wave.trace",
+    "duty": "duty.txt",
+    "synth": "synth.log"
+  },
+  "wave_params": {
+    "period": 8,
+    "high": 3,
+    "cycles": 4
+  },
+  "duty_params": {
+    "window": 40,
+    "period": 20,
+    "duty_cfg": 5,
+    "expect_high": 10,
+    "band": [
+      8,
+      14
+    ]
+  }
+}

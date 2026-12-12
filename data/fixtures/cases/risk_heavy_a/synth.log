@@ -1,0 +1,16 @@
+# 综合晒单摘录（重锁存风险组·甲）— 工具留痕节选
+Yosys 0.23 (git sha1 7ce5011c24b)
+read_verilog -I rtl ... rtl/fault_sticky.v rtl/dual_channel.v rtl/batch_pack.v rtl/pwm_top.v
+hierarchy -check -top pwm_top
+proc; opt; fsm; opt; memory; opt
+check -assert
+stat
+=== fault_sticky ===
+   Number of cells:
+     $_DLATCH_P_                     2
+     $_DLATCH_N_                     1
+Warning: Latches were inferred for fault_sticky.sticky (enable 不完全)
+Warning: Latches were inferred for dual_channel.a_seen / b_seen 保持段
+  $_DLATCH_P_ $latch 单元出现在多个 always 块，锁存痕迹成组出现。
+End of script.
+SYNTH_FAIL latch_markers_present

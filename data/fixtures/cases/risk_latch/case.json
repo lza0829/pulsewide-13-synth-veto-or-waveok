@@ -1,0 +1,28 @@
+{
+  "id": "risk_latch",
+  "name": "综合晒单带险·轻锁存（主样本）",
+  "category": "risk_light",
+  "order": 10,
+  "focus": true,
+  "note": "波形巡检与占空对照表面齐整；晒单挂出单条锁存措辞风险，两口径结论必须相反。",
+  "artifacts": {
+    "wave": "wave.trace",
+    "duty": "duty.txt",
+    "synth": "synth.log"
+  },
+  "wave_params": {
+    "period": 16,
+    "high": 6,
+    "cycles": 2
+  },
+  "duty_params": {
+    "window": 40,
+    "period": 20,
+    "duty_cfg": 5,
+    "expect_high": 10,
+    "band": [
+      8,
+      14
+    ]
+  }
+}

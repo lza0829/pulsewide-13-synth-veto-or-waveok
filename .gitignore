@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.tmp
+.pytest_cache/
+
+frontend/node_modules/
+frontend/dist/
+
+# 仿真/综合运行产物（可用 scripts 重新生成）
+data/runs/*.vvp
+data/runs/*.log
+
+# 裁决口径运行时状态（切换时原子写入；交付时保留最近一次验收恢复的口径）
+data/runs/verdict_policy.json

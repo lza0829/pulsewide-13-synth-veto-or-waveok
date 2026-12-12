@@ -1,0 +1,28 @@
+{
+  "id": "wave_bad",
+  "name": "全绿对照·仅弄坏波形巡检",
+  "category": "negative_wave",
+  "order": 60,
+  "focus": false,
+  "note": "晒单全绿、占空完好，只有波形迹线高拍数对不上规格；两种口径下都必须判灭。",
+  "artifacts": {
+    "wave": "wave.trace",
+    "duty": "duty.txt",
+    "synth": "synth.log"
+  },
+  "wave_params": {
+    "period": 16,
+    "high": 6,
+    "cycles": 2
+  },
+  "duty_params": {
+    "window": 40,
+    "period": 20,
+    "duty_cfg": 5,
+    "expect_high": 10,
+    "band": [
+      8,
+      14
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# 脉宽波形巡检迹线 v1（逐拍电平：1=高脚高，0=高脚低；可独立重算）
+case=green_all
+period=16
+expect_high=6
+cycles=2
+actual_high_per_cycle=6
+levels=11111100000000001111110000000000

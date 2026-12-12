@@ -3,7 +3,15 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from harness import duty_table, dual_slot, synth_parse, wave_parse
+from harness import (
+    acceptance_check,
+    duty_table,
+    dual_slot,
+    sample_cases,
+    synth_parse,
+    verdict_policy,
+    wave_parse,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "runs"
@@ -184,7 +192,21 @@ def neighbor_view() -> dict:
             "headers": ["项", "结果"],
             "rows": [["激励", "通过" if ok_n else "失败"], ["私有读", "分开" if probe["ok"] else "串了"]],
         },
+        "lights": probe.get("lights", []),
         "ok": ok,
+    }
+
+
+def neighbor_lights_view() -> dict:
+    """只做双线程并发取样，返回两盏各自独立的旁路通关灯（不跑仿真、不碰本路裁决）。"""
+    probe = dual_slot.slot_snapshot()
+    return {
+        "title": "双路旁听 · 旁路通关灯",
+        "summary": probe["note"],
+        "lines": [f"{light['label']}：{'亮' if light['on'] else '灭'}（{light['detail']}）"
+                  for light in probe["lights"]],
+        "lights": probe["lights"],
+        "ok": probe["ok"],
     }
 
 
@@ -222,6 +244,7 @@ def run_synth() -> dict:
     ok, log = _run("run_synth.sh")
     st = synth_parse.synth_status()
     clean = ok and not st["latch_hit"]
+    board = sample_cases.snapshot()
     return {
         "title": "综合晒单",
         "summary": "综合无锁存痕迹" if clean else "综合晒单未过或仍见锁存痕迹",
@@ -230,6 +253,9 @@ def run_synth() -> dict:
             log,
             ["综合晒单已干净"] if clean else ["综合晒单仍见异常"],
         ),
+        # 与终局并读共用同一份样本裁决表述，杜绝晒单页与终局页各说各话
+        "wording": board["wording"],
+        "board_mode": board["policy"]["mode"],
         "ok": clean,
     }
 
@@ -238,6 +264,7 @@ def run_suite() -> dict:
     ok_c, _log_c = _run("run_conj.sh")
     ok_h, _log_h = _run("run_hooks.sh")
     ok = ok_c and ok_h
+    board = sample_cases.snapshot()
     return {
         "title": "终局并读",
         "summary": "仿真与综合合取已过，钩子激励已核" if ok else "终局并读未齐",
@@ -245,6 +272,8 @@ def run_suite() -> dict:
             "波形与综合合取已齐" if ok_c else "波形与综合合取未齐",
             "中途与旁路钩子已核" if ok_h else "中途与旁路钩子未核",
             wave_parse.sim_banner(),
+            board["wording"].get("verdict_text", ""),
+            board["wording"].get("verdict_detail", ""),
         ],
         "table": {
             "headers": ["项", "结果"],
@@ -252,9 +281,69 @@ def run_suite() -> dict:
                 ["波形与综合合取", "通过" if ok_c else "失败"],
                 ["中途与旁路钩子", "通过" if ok_h else "失败"],
                 ["波形条幅", wave_parse.sim_banner()],
+                ["当前裁决口径", board["policy"]["label"]],
+                ["主风险样本终局", board["wording"].get("verdict_text", "")],
             ],
         },
+        # 样本裁决板：六套样本在两种口径下的逐项证据与亮灭
+        "board": board,
+        "wording": board["wording"],
         "ok": ok,
+    }
+
+
+def verdict_board_view(mode: str | None = None) -> dict:
+    """终局裁决样本板（只读；mode 仅用于临时预览，切换请走 set_verdict_policy）。"""
+    board = sample_cases.snapshot(mode)
+    pol = board["policy"]
+    return {
+        "title": "终局并读 · 样本裁决板",
+        "summary": f"当前口径「{pol['label']}」：{pol['short']}；六套样本的波形、占空、晒单风险与双口径灯如下。",
+        "lines": [
+            f"口径轴 {pol['axis']}；选择落盘于 {pol['state_file']}，冷启动照旧（{pol['cold_start_rule']}）。",
+            board["wording"].get("verdict_text", ""),
+            board["wording"].get("verdict_detail", ""),
+        ],
+        "policy": pol,
+        "board": board,
+        "ok": True,
+    }
+
+
+def set_verdict_policy_view(mode: str) -> dict:
+    """切换裁决口径并原子落盘；返回切换后的完整样本板供页面即时刷新。"""
+    state = verdict_policy.set_mode(mode, by="control-plane")
+    board = sample_cases.snapshot(state["mode"])
+    return {
+        "title": "裁决口径已切换",
+        "summary": f"终局并读改用「{state['label']}」，带风险样本亮灭已按新口径重裁",
+        "lines": [
+            state["rule"],
+            f"状态已写入 {state['state_file']}（{state['updated_at']}），冷启动后仍按此口径亮灯。",
+        ],
+        "policy": state,
+        "board": board,
+        "wording": board["wording"],
+        "ok": True,
+    }
+
+
+def verdict_acceptance_view() -> dict:
+    """运行交付验收器（两道独立检查 + 邻路 + 冷启动），返回结构化报告。"""
+    report = acceptance_check.run_acceptance()
+    board = sample_cases.snapshot()
+    return {
+        "title": "交付验收 · 两道独立检查",
+        "summary": report["summary"],
+        "lines": [
+            f"[{('PASS' if g['passed'] else 'FAIL')}] {g['title']}："
+            + "；".join(f"{it['name']}{'✓' if it['passed'] else '✗'}" for it in g["items"])
+            for g in report["groups"]
+        ],
+        "acceptance": report,
+        "policy": board["policy"],
+        "board": board,
+        "ok": report["ok"],
     }
 
 

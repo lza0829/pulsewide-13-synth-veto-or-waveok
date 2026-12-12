@@ -1,0 +1,17 @@
+# 综合晒单摘录（干净样本）— 工具留痕节选
+Yosys 0.23 (git sha1 7ce5011c24b)
+read_verilog -I rtl rtl/period_counter.v rtl/duty_compare.v ... rtl/pwm_top.v tb 不在综合列表
+hierarchy -check -top pwm_top
+proc; opt; fsm; opt; memory; opt
+check -assert
+stat
+=== pwm_top ===
+   Number of cells:                 54
+     $adff                           8
+     $adffe                          9
+     $mux                           18
+     $logic_and                      5
+     $ge                             1
+     $ne                             1
+End of script.
+SYNTH_PASS no_latch_markers

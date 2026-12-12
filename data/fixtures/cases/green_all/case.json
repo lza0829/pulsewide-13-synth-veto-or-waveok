@@ -1,0 +1,28 @@
+{
+  "id": "green_all",
+  "name": "全绿对照·晒单干净",
+  "category": "green",
+  "order": 40,
+  "focus": false,
+  "note": "晒单全绿、波形与占空均交付；两种口径下终局都必须亮绿，维持原有通关规矩。",
+  "artifacts": {
+    "wave": "wave.trace",
+    "duty": "duty.txt",
+    "synth": "synth.log"
+  },
+  "wave_params": {
+    "period": 16,
+    "high": 6,
+    "cycles": 2
+  },
+  "duty_params": {
+    "window": 40,
+    "period": 20,
+    "duty_cfg": 5,
+    "expect_high": 10,
+    "band": [
+      8,
+      14
+    ]
+  }
+}

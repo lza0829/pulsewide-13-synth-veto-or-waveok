@@ -1,0 +1,28 @@
+{
+  "id": "risk_heavy_a",
+  "name": "综合晒单带险·重锁存甲（重险组）",
+  "category": "risk_heavy",
+  "order": 20,
+  "focus": false,
+  "note": "多个 $_DLATCH 单元标记 + 多处 inferred 措辞，风险更重；口径裁决与轻险样本一致。",
+  "artifacts": {
+    "wave": "wave.trace",
+    "duty": "duty.txt",
+    "synth": "synth.log"
+  },
+  "wave_params": {
+    "period": 12,
+    "high": 4,
+    "cycles": 3
+  },
+  "duty_params": {
+    "window": 40,
+    "period": 20,
+    "duty_cfg": 5,
+    "expect_high": 10,
+    "band": [
+      8,
+      14
+    ]
+  }
+}

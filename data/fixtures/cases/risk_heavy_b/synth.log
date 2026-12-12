@@ -1,0 +1,15 @@
+# 综合晒单摘录（重锁存风险组·乙）— 工具留痕节选
+Yosys 0.23 (git sha1 7ce5011c24b)
+read_verilog -I rtl ... rtl/mid_reload.v rtl/batch_pack.v rtl/pwm_top.v
+hierarchy -check -top pwm_top
+proc; opt; fsm; opt; memory; opt
+check -assert
+stat
+=== mid_reload ===
+     $dlatch                        3
+     $_dlatch                       2
+Warning: inferred latch in module mid_reload: 中途改册的保持分支缺 else
+Warning: latches were inferred in batch_pack.accepted_id 打包保持逻辑
+  锁存标记与措辞同时命中、跨两个模块，风险程度重于单条措辞。
+End of script.
+SYNTH_FAIL latch_markers_present

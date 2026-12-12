@@ -1,0 +1,10 @@
+# 占空对照记录 v1（窗口逐拍电平，可独立重算高拍数）
+case=risk_heavy_a
+window_ticks=40
+period=20
+duty_cfg=5
+expect_high=10
+band_low=8
+band_high=14
+measured_high=10
+levels=1111100000000000000011111000000000000000

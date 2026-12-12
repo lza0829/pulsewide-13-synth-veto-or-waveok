@@ -1,0 +1,28 @@
+{
+  "id": "duty_bad",
+  "name": "全绿对照·仅弄坏占空对照",
+  "category": "negative_duty",
+  "order": 50,
+  "focus": false,
+  "note": "晒单全绿、波形完好，只有占空对照实测越带；两种口径下都必须判灭。",
+  "artifacts": {
+    "wave": "wave.trace",
+    "duty": "duty.txt",
+    "synth": "synth.log"
+  },
+  "wave_params": {
+    "period": 16,
+    "high": 6,
+    "cycles": 2
+  },
+  "duty_params": {
+    "window": 40,
+    "period": 20,
+    "duty_cfg": 5,
+    "expect_high": 10,
+    "band": [
+      8,
+      14
+    ]
+  }
+}
